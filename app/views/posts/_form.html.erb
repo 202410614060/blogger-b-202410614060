@@ -1,22 +1,28 @@
-<h1><%= form_title %></h1>
+<div class="row">
+  <div class="col-md-8 mx-auto">
 
-<%= form_with model: post do |form| %>
+    <h1 class="mb-4"><%= form_title %></h1>
 
-  <%= form.label :title, "Post Başlığı" %>
-  <%= form.text_field :title %>
+    <%= form_with model: post do |form| %>
 
-  <br><br>
+      <div class="mb-3">
+        <%= form.label :title, "Post Başlığı", class: "form-label" %>
+        <%= form.text_field :title, class: "form-control" %>
+      </div>
 
-  <%= form.label :article, "Post Metni" %>
-  <%= form.text_area :article %>
+      <div class="mb-3">
+        <%= form.label :article, "Post Metni", class: "form-label" %>
+        <%= form.text_area :article, class: "form-control", rows: 6 %>
+      </div>
 
-  <br><br>
+      <div class="mb-3">
+        <%= form.label :status, "Post Durumu", class: "form-label" %>
+        <%= form.select :status, Post.statuses.keys, {}, class: "form-select" %>
+      </div>
 
-  <%= form.label :status, "Post Durumu" %>
-  <%= form.select(:status, Post.statuses.keys) %>
+      <%= form.submit "Kaydet", class: "btn btn-primary" %>
 
-  <br><br>
+    <% end %>
 
-  <%= form.submit %>
-
-<% end %>
+  </div>
+</div>
