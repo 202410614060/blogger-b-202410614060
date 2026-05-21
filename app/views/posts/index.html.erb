@@ -1,8 +1,23 @@
-<h1>Blog Yazıları</h1>
+<h1>Posts</h1>
+
+<%= link_to "Yeni Post Oluştur", new_post_path %>
+
+<br><br>
 
 <% @posts.each do |post| %>
-  <div style="margin-bottom: 20px; padding: 10px; border: 1px solid #ccc;">
-    <h2><%= post.title %></h2>
-    <p><%= post.article %></p>
-  </div>
+
+  <h2><%= post.title %></h2>
+
+  <p><%= post.article %></p>
+
+  <p><%= post.status %></p>
+
+  <%= link_to "Görüntüle", post_path(post) %>
+
+  <%= button_to "Sil", post_path(post),
+      method: :delete,
+      data: { turbo_confirm: "Emin misiniz?" } %>
+
+  <hr>
+
 <% end %>

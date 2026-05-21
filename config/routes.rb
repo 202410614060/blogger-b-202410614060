@@ -1,4 +1,12 @@
 Rails.application.routes.draw do
-  resources :posts
+  get "home/about"
+  get "home/projects"
+
   root "posts#index"
+
+  get "about", to: "home#about"
+  get "projects", to: "home#projects"
+
+  resources :posts
+
 end

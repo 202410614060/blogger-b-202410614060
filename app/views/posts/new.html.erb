@@ -1,19 +1,5 @@
-<h1>Yeni Yazı Ekle</h1>
+<%= render "form", post: @post, form_title: "Yeni Post Ekle" %>
 
-<%= form_with model: @post do |f| %>
+<br>
 
-  <div>
-    <%= f.label :title, "Başlık" %><br>
-    <%= f.text_field :title %>
-  </div>
-
-  <div>
-    <%= f.label :article, "Yazı" %><br>
-    <%= f.text_area :article %>
-  </div>
-
-  <div>
-    <%= f.submit "Kaydet" %>
-  </div>
-
-<% end %>
+<%= link_to "Geri", posts_path %>
